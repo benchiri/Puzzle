@@ -2,1142 +2,760 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0, minimum-scale=0.5">
-  <title>✨ 12 PUZZLE COLLECTION · ELEGANT GAMES</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>PulmoGuard Pro</title>
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlB1bG1vR3VhcmQgUHJvIiwKICAic2hvcnRfbmFtZSI6ICJQdWxtb0d1YXJkIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwNzVFNTRGIiwKICAidGhlbWVfY29sb3IiOiAiIzA3NUU1NCIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIQnlaWE5sY25abFFYTndaV04wVW1GMGFXODlJbmhOYVc1TlNrTklSVGtpSUhOMGVXeGxQU0psYm1GaWJHVmphR1ZHYjNKblpXNWtaU0lnZUQwaU1UQWlJR2s5SWpFd0lpQnpkSGxzWlQwaWFuZHBiaUlnZG1sbGQwSnZlRDBpTUNBd0lERXdJREV3SWlCbWFXeHNQU0p3ZEdodmRDSStQR1JsWm5NK1BIQmhkR2dnWkQwaVRURXdNQzR3SURFd2FDMHhOQzQ0WVRjdU5TQTBMamhzTVM0MklESXVPRjB0Tmk0eUlERTBMalJzTlM0NElESXVObHd0TVM0MkxUSXVPRjB0TVM0MkxUSXVPRjB0T1M0NExUSXVPRjB0TVM0MkxUSXVPRjB0Tmk0eUlERTBMalJzTnk0MUlEUXVPRjB0Tmk0eUlERTBMalJzTVM0MklESXVPRjBnTUNBd0lERXdJREV3SWlCbWFXeHNQU0p3ZEdodmRDSStQR1JsWm5NK1BIQmhkR2dnWkQwaVRURXdNQzR3SURFd2FDMHhOQzQ0WVRjdU5TQTBMamhzTVM0MklESXVPRjB0Tmk0eUlERTBMalJzTlM0NElESXVObHd0TVM0MkxUSXVPRjB0TVM0MkxUSXVPRjB0T1M0NExUSXVPRjB0TVM0MkxUSXVPRjB0Tmk0eUlERTBMalJzTnk0MUlEUXVPRjB0Tmk0eUlERTBMalJzTVM0MklESXVPRjBnTUNBd0lERXdJREV3SWlCbWFXeHNQU0p3ZEdodmRDSStQQzlrWldaeklEcytQQzlrWldaeklEcz0iLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdCn0=">
+  
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PulmoGuard">
+  <meta name="theme-color" content="#075E54">
+  <meta name="description" content="Respiratory Assessment & Telemedicine">
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --primary: #075E54;
+      --whatsapp: #25D366;
+      --danger: #dc2626;
+      --bg: #f0f6fc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-secondary: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 2px 8px rgba(0,0,0,0.08);
+      --radius: 1rem;
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: #f7f3ed;
-      background-image: radial-gradient(circle at 30% 20%, rgba(210, 190, 160, 0.25) 0%, transparent 50%),
-                        radial-gradient(circle at 70% 80%, rgba(190, 170, 140, 0.2) 0%, transparent 50%);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #e8f0f8;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
-      padding: 1rem;
-      margin: 0;
-      color: #3e3a37;
-      touch-action: manipulation;
+      padding: 0.8rem;
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
-    .page {
-      display: none;
-      width: 100%;
-      max-width: 580px;
-    }
-    .page.active {
-      display: block;
-    }
-
-    .container {
-      background: rgba(252, 248, 243, 0.8);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-radius: 3.5rem;
-      padding: 2rem 1.8rem 2.2rem;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(220, 200, 180, 0.5);
-      border: 1px solid rgba(230, 215, 195, 0.7);
+    .app-container {
+      max-width: 500px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    /* Compact Header */
+    .header {
+      background: linear-gradient(135deg, #075E54, #128C7E);
+      border-radius: var(--radius);
+      padding: 0.8rem 1rem;
+      color: white;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      box-shadow: var(--shadow);
     }
 
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: #5a4e42;
-      margin-bottom: 1.2rem;
-      text-align: center;
-      font-style: italic;
-    }
-
-    h2 {
-      font-size: 2rem;
-      font-weight: 500;
-      color: #5a4e42;
-      margin-bottom: 1rem;
-      font-style: italic;
+    .header-left {
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
-    .game-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      width: 100%;
-      margin-bottom: 1.5rem;
+    .logo { font-size: 1.8rem; }
+
+    .title h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.1;
     }
 
-    @media (max-width: 480px) {
-      .game-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .container {
-        padding: 1.5rem 1rem;
-      }
-    }
-
-    .game-card {
-      background: linear-gradient(180deg, #fbf7f2 0%, #e8dccb 100%);
-      border-radius: 2rem;
-      padding: 1.2rem 0.8rem;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #c4b090, 0 8px 18px rgba(0, 0, 0, 0.08);
-      transition: all 0.15s ease;
-      border: 1px solid #ddceb9;
-      font-size: 1.1rem;
+    .title .phone {
+      font-size: 0.7rem;
+      opacity: 0.9;
       font-weight: 500;
-      color: #4b3e31;
-      letter-spacing: 0.03em;
-      user-select: none;
-    }
-    .game-card:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #b7a083, 0 5px 10px rgba(0, 0, 0, 0.1);
-    }
-    .game-card .icon {
-      font-size: 2.2rem;
-      display: block;
-      margin-bottom: 0.4rem;
     }
 
-    .btn {
-      background: #e7d7c4;
-      border: none;
-      padding: 0.75rem 2rem;
-      border-radius: 3rem;
-      font-weight: 500;
-      font-size: 1rem;
-      letter-spacing: 0.04em;
-      color: #4b3e31;
-      background: linear-gradient(180deg, #f7efe3 0%, #dac9b2 100%);
-      box-shadow: 0 4px 0 #b7a083, 0 8px 16px rgba(150, 120, 80, 0.15);
+    .install-btn {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 1.5rem;
+      font-size: 0.7rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: 0.1s ease;
-      font-family: inherit;
-      border: 1px solid #eee0cf;
-      text-transform: uppercase;
-      margin: 0.3rem;
-    }
-    .btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #9b886c, 0 5px 10px rgba(0, 0, 0, 0.1);
-    }
-    .btn.back-btn {
-      background: linear-gradient(180deg, #e5dfd3 0%, #c8bbaa 100%);
-      box-shadow: 0 4px 0 #988f7c;
-      color: #3c372f;
-      border-color: #d9cfc0;
+      white-space: nowrap;
     }
 
-    .game-area {
-      width: 100%;
-      background: rgba(240, 232, 220, 0.5);
-      border-radius: 2.5rem;
-      padding: 1.5rem;
-      box-shadow: inset 0 0 20px rgba(180, 160, 130, 0.3);
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 0.8rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       align-items: center;
-      min-height: 300px;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
     }
 
-    .grid-4x4 {
+    /* Vitals Grid */
+    .vitals-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.6rem;
-      width: 100%;
-      max-width: 300px;
-    }
-    .grid-3x3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-      width: 100%;
-      max-width: 220px;
-    }
-
-    .tile {
-      aspect-ratio: 1 / 1;
-      width: 100%;
-      background: #faf6f0;
-      background-image: linear-gradient(145deg, #fffdf9 0%, #efe2d1 100%);
-      border-radius: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      font-weight: 500;
-      color: #4e4237;
-      box-shadow: 0 4px 0 #bba78b, 0 6px 12px rgba(120, 90, 60, 0.2);
-      cursor: pointer;
-      user-select: none;
-      text-shadow: 0 1px 1px white;
-      transition: all 0.08s ease;
-    }
-    .tile:active {
-      transform: scale(0.93);
-      box-shadow: 0 2px 0 #9e8b74, 0 4px 8px rgba(80, 60, 30, 0.25);
-    }
-    .tile.empty-tile {
-      background: rgba(225, 215, 200, 0.35);
-      box-shadow: inset 0 3px 12px rgba(140, 110, 70, 0.2);
-      pointer-events: none;
-      border: 1px dashed #cfbea6;
-    }
-    .tile.matched {
-      opacity: 0.5;
-      pointer-events: none;
-    }
-
-    .message {
-      color: #7a6a58;
-      font-style: italic;
-      margin: 0.7rem 0;
-      min-height: 1.5rem;
+      gap: 0.4rem;
       text-align: center;
-      font-size: 1.1rem;
     }
 
-    input.word-input {
-      padding: 0.7rem 1.2rem;
-      border-radius: 2.5rem;
-      border: 1px solid #cfbea6;
-      background: #fffdf9;
-      font-family: inherit;
-      font-size: 1.2rem;
-      text-align: center;
-      width: 200px;
-      margin: 0.5rem 0;
-    }
-
-    canvas {
-      border-radius: 1.5rem;
-      background: #e7dccf;
-      box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.1);
-      max-width: 100%;
-    }
-
-    .stats-row {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      margin-bottom: 0.8rem;
-      font-size: 1.1rem;
-      color: #5e554b;
-    }
-
-    .sudoku-cell {
-      aspect-ratio: 1/1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      background: #faf6f0;
+    .vital-item {
+      background: #f8fafc;
       border-radius: 0.6rem;
-      box-shadow: 0 2px 0 #bba78b;
+      padding: 0.5rem 0.2rem;
     }
-    .sudoku-cell input {
-      width: 100%;
-      height: 100%;
-      border: none;
-      text-align: center;
+
+    .vital-value {
       font-size: 1.3rem;
-      font-family: inherit;
-      background: transparent;
-      border-radius: 0.6rem;
+      font-weight: 800;
     }
-    .sudoku-cell.fixed {
+
+    .vital-label {
+      font-size: 0.55rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .spo2-color { color: #0d9488; }
+    .hr-color { color: #e11d48; }
+    .rr-color { color: #6366f1; }
+    .temp-color { color: #f59e0b; }
+
+    .critical { background: #fef2f2 !important; }
+
+    /* Sliders Compact */
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0.3rem 0;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .slider-row label {
+      min-width: 50px;
+      color: var(--text-secondary);
+    }
+
+    .slider-row span {
+      min-width: 35px;
+      text-align: right;
       font-weight: 700;
-      color: #3e372f;
+      color: var(--primary);
     }
+
+    input[type="range"] {
+      flex: 1;
+      height: 5px;
+      accent-color: var(--primary);
+    }
+
+    /* Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin: 0.3rem 0;
+    }
+
+    .chip {
+      padding: 0.3rem 0.6rem;
+      border-radius: 1.5rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .chip.danger {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #ef4444;
+    }
+
+    /* Impression */
+    .impression {
+      padding: 0.6rem;
+      border-radius: 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .impression-normal { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .impression-warning { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .impression-critical { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    /* Buttons */
+    .btn {
+      padding: 0.5rem 0.8rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      font-size: 0.7rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: white;
+      width: 100%;
+      font-size: 0.8rem;
+      padding: 0.7rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-sm {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.65rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-group.col {
+      flex-direction: column;
+    }
+
+    /* Notes */
+    textarea {
+      width: 100%;
+      border-radius: 0.6rem;
+      border: 1.5px solid var(--border);
+      padding: 0.5rem;
+      font-family: inherit;
+      font-size: 0.7rem;
+      resize: vertical;
+      margin-top: 0.4rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+      border-radius: 1.5rem;
+      padding: 0.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.4rem;
+      border-radius: 1.5rem;
+      font-weight: 600;
+      font-size: 0.65rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+
+    .tab.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .hidden { display: none !important; }
+
+    /* History */
+    .history-item {
+      font-size: 0.65rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      z-index: 1000;
+      animation: fadeInOut 2.5s ease forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+      15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      70% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .text-center { text-align: center; }
+    .w-full { width: 100%; }
+    .mt-1 { margin-top: 0.3rem; }
+    .mt-2 { margin-top: 0.6rem; }
   </style>
 </head>
 <body>
+  <div class="app-container" id="appRoot">
+    
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">🫁</span>
+        <div class="title">
+          <h1>PulmoGuard</h1>
+          <div class="phone">📱 +254753711672</div>
+        </div>
+      </div>
+      <button class="install-btn" id="installBtn" onclick="installApp()" style="display:none;">📲 Install</button>
+    </header>
 
-<!-- ========== MAIN MENU PAGE ========== -->
-<div class="page active" id="page-menu">
-  <div class="container">
-    <h1>✧ 12 PUZZLES ✧</h1>
-    <p style="color:#7a6a58; margin-bottom:1.2rem; font-style:italic;">select a game to play</p>
-    <div class="game-grid" id="gameGrid"></div>
+    <!-- VITALS CARD -->
+    <div class="card">
+      <div class="card-header">
+        <span>📊 Vitals</span>
+        <button class="btn btn-whatsapp btn-sm" onclick="sendVitals()">📲 Send</button>
+      </div>
+      <div class="vitals-grid">
+        <div class="vital-item" id="spo2Box">
+          <div class="vital-value spo2-color" id="liveSpO2">98</div>
+          <div class="vital-label">SpO₂%</div>
+        </div>
+        <div class="vital-item" id="hrBox">
+          <div class="vital-value hr-color" id="liveHR">72</div>
+          <div class="vital-label">HR</div>
+        </div>
+        <div class="vital-item" id="rrBox">
+          <div class="vital-value rr-color" id="liveRR">16</div>
+          <div class="vital-label">RR/min</div>
+        </div>
+        <div class="vital-item" id="tempBox">
+          <div class="vital-value temp-color" id="liveTemp">37.0</div>
+          <div class="vital-label">°C</div>
+        </div>
+      </div>
+      <div class="slider-row"><label>SpO₂</label><input type="range" id="spo2Slider" min="70" max="100" value="98"><span id="spo2Val">98%</span></div>
+      <div class="slider-row"><label>HR</label><input type="range" id="hrSlider" min="35" max="150" value="72"><span id="hrVal">72</span></div>
+      <div class="slider-row"><label>RR</label><input type="range" id="rrSlider" min="5" max="45" value="16"><span id="rrVal">16</span></div>
+      <div class="slider-row"><label>Temp</label><input type="range" id="tempSlider" min="34" max="41" value="37" step="0.1"><span id="tempVal">37.0</span></div>
+    </div>
+
+    <!-- ASSESSMENT CARD -->
+    <div class="card">
+      <div class="card-header">
+        <span>🔍 Assessment</span>
+        <button class="btn btn-whatsapp btn-sm" onclick="sendAssessment()">📲 Send</button>
+      </div>
+      <div style="font-weight:600;font-size:0.7rem;">Wheezing</div>
+      <div class="chip-row" id="wheezeGroup">
+        <span class="chip active" data-val="none">None</span>
+        <span class="chip" data-val="expiratory">Expiratory</span>
+        <span class="chip" data-val="inspiratory">Inspiratory</span>
+        <span class="chip" data-val="biphasic">Biphasic</span>
+      </div>
+      <div style="font-weight:600;font-size:0.7rem;margin-top:0.4rem;">Crackles</div>
+      <div class="chip-row" id="cracklesGroup">
+        <span class="chip active" data-val="none">None</span>
+        <span class="chip" data-val="fine">Fine</span>
+        <span class="chip" data-val="coarse">Coarse</span>
+        <span class="chip" data-val="rhonchi">Rhonchi</span>
+      </div>
+      <div style="font-weight:600;font-size:0.7rem;margin-top:0.4rem;">Cough</div>
+      <div class="chip-row" id="coughGroup">
+        <span class="chip active" data-val="none">None</span>
+        <span class="chip" data-val="dry">Dry</span>
+        <span class="chip" data-val="productive">Productive</span>
+      </div>
+      <div style="font-weight:600;font-size:0.7rem;margin-top:0.4rem;">Dyspnea</div>
+      <div class="chip-row" id="dyspneaGroup">
+        <span class="chip active" data-val="none">None</span>
+        <span class="chip" data-val="mild">Mild</span>
+        <span class="chip" data-val="moderate">Moderate</span>
+        <span class="chip danger" data-val="severe">Severe</span>
+      </div>
+    </div>
+
+    <!-- IMPRESSION & NOTES -->
+    <div class="card">
+      <div class="impression impression-normal" id="impressionBox">
+        <strong>📋 </strong><span id="impressionText">Normal respiratory status.</span>
+      </div>
+      <textarea id="patientNotes" rows="2" placeholder="Notes for doctor..."></textarea>
+      <div class="btn-group mt-1">
+        <button class="btn btn-whatsapp" onclick="sendFullReport()">📲 Send Full Report</button>
+      </div>
+    </div>
+
+    <!-- ACTIONS CARD -->
+    <div class="card">
+      <div class="tabs">
+        <span class="tab active" data-tab="actions">⚡ Actions</span>
+        <span class="tab" data-tab="scenarios">🎯 Scenarios</span>
+        <span class="tab" data-tab="export">💾 Save</span>
+      </div>
+
+      <div id="tab-actions">
+        <div class="btn-group col">
+          <button class="btn btn-primary" onclick="recordAssessment()">📝 Record Assessment</button>
+          <button class="btn btn-danger" onclick="sendEmergency()">🆘 Emergency SOS</button>
+        </div>
+      </div>
+
+      <div id="tab-scenarios" class="hidden">
+        <div class="btn-group col">
+          <button class="btn btn-outline btn-sm" onclick="loadScenario('normal')">✅ Normal</button>
+          <button class="btn btn-outline btn-sm" onclick="loadScenario('pneumonia')">🫁 Pneumonia</button>
+          <button class="btn btn-outline btn-sm" onclick="loadScenario('asthma')">🌬️ Asthma</button>
+          <button class="btn btn-outline btn-sm" onclick="loadScenario('copd')">🔵 COPD</button>
+          <button class="btn btn-outline btn-sm" onclick="loadScenario('anaphylaxis')">⚠️ Anaphylaxis</button>
+        </div>
+      </div>
+
+      <div id="tab-export" class="hidden">
+        <div class="btn-group col">
+          <button class="btn btn-outline btn-sm" onclick="downloadJSON()">📥 Download JSON</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadPrintable()">📄 Print Report</button>
+          <button class="btn btn-outline btn-sm" onclick="copyToClipboard()">📋 Copy Text</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="card">
+      <div class="card-header">
+        <span>📜 History</span>
+        <button class="btn btn-outline btn-sm" onclick="clearHistory()">Clear</button>
+      </div>
+      <div id="historyList" style="max-height:120px;overflow-y:auto;">
+        <div style="font-size:0.7rem;color:var(--text-secondary);text-align:center;padding:0.5rem;">No records</div>
+      </div>
+    </div>
+
   </div>
-</div>
 
-<!-- ========== GAME PAGES (dynamically filled) ========== -->
-<div class="page" id="page-game">
-  <div class="container" id="gameContainer"></div>
-</div>
+  <script>
+    (function() {
+      const PHONE = '+254753711672';
+      
+      let state = loadState();
 
-<script>
-  (() => {
-    const games = [
-      { name: '◈ Slide', icon: '🧩', id: 'slide' },
-      { name: '📖 Word', icon: '📖', id: 'word' },
-      { name: '🐍 Snake', icon: '🐍', id: 'snake' },
-      { name: '🔢 2048', icon: '🔢', id: '2048' },
-      { name: '💡 Memory', icon: '💡', id: 'memory' },
-      { name: '🧩 Sudoku', icon: '🧩', id: 'sudoku' },
-      { name: '❌ TicTacToe', icon: '❌', id: 'tictactoe' },
-      { name: '⬜ LightsOut', icon: '⬜', id: 'lightsout' },
-      { name: '🔲 Minesweeper', icon: '🔲', id: 'minesweeper' },
-      { name: '🔮 Match3', icon: '🔮', id: 'match3' },
-      { name: '🧠 Math', icon: '🧠', id: 'math' },
-      { name: '🕹️ Maze', icon: '🕹️', id: 'maze' }
-    ];
-
-    const pageMenu = document.getElementById('page-menu');
-    const pageGame = document.getElementById('page-game');
-    const gameContainer = document.getElementById('gameContainer');
-    let activeGameId = null;
-    let gameIntervals = [];
-    let gameListeners = [];
-
-    function navigateTo(page) {
-      pageMenu.classList.remove('active');
-      pageGame.classList.remove('active');
-      if (page === 'menu') {
-        pageMenu.classList.add('active');
-        cleanupGame();
-      } else {
-        pageGame.classList.add('active');
-      }
-    }
-
-    function cleanupGame() {
-      gameIntervals.forEach(id => clearInterval(id));
-      gameIntervals = [];
-      gameListeners.forEach(({ el, type, fn }) => el.removeEventListener(type, fn));
-      gameListeners = [];
-      activeGameId = null;
-    }
-
-    function addListener(el, type, fn) {
-      el.addEventListener(type, fn);
-      gameListeners.push({ el, type, fn });
-    }
-
-    function renderMenu() {
-      const grid = document.getElementById('gameGrid');
-      grid.innerHTML = '';
-      games.forEach(g => {
-        const card = document.createElement('div');
-        card.className = 'game-card';
-        card.innerHTML = `<span class="icon">${g.icon}</span>${g.name}`;
-        card.onclick = () => {
-          activeGameId = g.id;
-          navigateTo('game');
-          renderGamePage(g);
+      function defaultState() {
+        return {
+          spo2: 98, heartRate: 72, respiratoryRate: 16, temperature: 37.0,
+          wheeze: 'none', crackles: 'none', cough: 'none', dyspnea: 'none',
+          additionalFindings: [], history: [], patientNotes: ''
         };
-        grid.appendChild(card);
-      });
-    }
-
-    function renderGamePage(game) {
-      gameContainer.innerHTML = `
-        <h2>${game.icon} ${game.name}</h2>
-        <div class="game-area" id="dynamicGameArea"></div>
-        <button class="btn back-btn" id="btnBack">← back to menu</button>
-      `;
-      document.getElementById('btnBack').onclick = () => navigateTo('menu');
-      const area = document.getElementById('dynamicGameArea');
-      switch (game.id) {
-        case 'slide': initSlide(area); break;
-        case 'word': initWord(area); break;
-        case 'snake': initSnake(area); break;
-        case '2048': init2048(area); break;
-        case 'memory': initMemory(area); break;
-        case 'sudoku': initSudoku(area); break;
-        case 'tictactoe': initTicTacToe(area); break;
-        case 'lightsout': initLightsOut(area); break;
-        case 'minesweeper': initMinesweeper(area); break;
-        case 'match3': initMatch3(area); break;
-        case 'math': initMath(area); break;
-        case 'maze': initMaze(area); break;
       }
-    }
 
-    // ========== 1. SLIDING PUZZLE (FULLY WORKING) ==========
-    function initSlide(area) {
-      area.innerHTML = `
-        <div class="stats-row"><span>Moves: <b id="slideMoves">0</b></span></div>
-        <div class="grid-4x4" id="slideGrid"></div>
-        <div class="message" id="slideMsg"></div>
-        <button class="btn" id="slideReset">↺ new puzzle</button>
-      `;
-      const SIZE = 4, TOT = 16;
-      let board, empty, moves = 0;
-      const gridEl = document.getElementById('slideGrid');
-      const msgEl = document.getElementById('slideMsg');
-      const movesEl = document.getElementById('slideMoves');
+      function loadState() {
+        try {
+          const s = localStorage.getItem('pgState');
+          return s ? { ...defaultState(), ...JSON.parse(s) } : defaultState();
+        } catch(e) { return defaultState(); }
+      }
 
-      function isSolved(b) {
-        for (let i = 0; i < TOT - 1; i++) if (b[i] !== i + 1) return false;
-        return b[TOT - 1] === 0;
+      function saveState() {
+        state.patientNotes = document.getElementById('patientNotes')?.value || '';
+        try { localStorage.setItem('pgState', JSON.stringify(state)); } catch(e) {}
       }
-      function getNeighbors(idx) {
-        const r = Math.floor(idx / SIZE), c = idx % SIZE;
-        const n = [];
-        if (r > 0) n.push(idx - SIZE);
-        if (r < SIZE - 1) n.push(idx + SIZE);
-        if (c > 0) n.push(idx - 1);
-        if (c < SIZE - 1) n.push(idx + 1);
-        return n;
+
+      const $ = s => document.querySelector(s);
+      const $$ = s => document.querySelectorAll(s);
+
+      // WhatsApp
+      function waLink(msg) {
+        return `https://wa.me/${PHONE.replace(/[^0-9]/g,'')}?text=${encodeURIComponent(msg)}`;
       }
-      function shuffle() {
-        let a = Array.from({ length: TOT }, (_, i) => i + 1);
-        a[TOT - 1] = 0;
-        let e = TOT - 1;
-        for (let s = 0; s < 200; s++) {
-          let nei = getNeighbors(e);
-          if (!nei.length) break;
-          let p = nei[Math.floor(Math.random() * nei.length)];
-          a[e] = a[p];
-          a[p] = 0;
-          e = p;
+
+      function openWA(msg) { window.open(waLink(msg), '_blank'); }
+
+      function report() {
+        return `*🫁 PulmoGuard Report*
+📅 ${new Date().toLocaleString()}
+━━━━━━━━━━━━━
+*Vitals:* SpO₂ ${state.spo2}% | HR ${state.heartRate} | RR ${state.respiratoryRate} | Temp ${state.temperature.toFixed(1)}°C
+*Wheezing:* ${state.wheeze}
+*Crackles:* ${state.crackles}
+*Cough:* ${state.cough}
+*Dyspnea:* ${state.dyspnea}
+*Impression:* ${$('#impressionText').textContent}
+${state.patientNotes ? '*Notes:* '+state.patientNotes : ''}
+━━━━━━━━━━━━━
+📱 ${PHONE}`;
+      }
+
+      function sendVitals() {
+        openWA(`*Vitals*\nSpO₂: ${state.spo2}% | HR: ${state.heartRate} | RR: ${state.respiratoryRate} | Temp: ${state.temperature.toFixed(1)}°C\n📱 ${PHONE}`);
+        toast('📲 Vitals sent');
+      }
+
+      function sendAssessment() {
+        openWA(`*Assessment*\nWheezing: ${state.wheeze} | Crackles: ${state.crackles} | Cough: ${state.cough} | Dyspnea: ${state.dyspnea}\n📱 ${PHONE}`);
+        toast('📲 Assessment sent');
+      }
+
+      function sendFullReport() {
+        openWA(report());
+        toast('📲 Report sent');
+      }
+
+      function sendEmergency() {
+        if (confirm('Send emergency alert to +254753711672?')) {
+          openWA(`🚨 *EMERGENCY* 🚨\n\n${report()}\n\n🚨 URGENT - Please respond immediately!`);
+          toast('🚨 Emergency sent!');
         }
-        if (isSolved(a)) { [a[0], a[1]] = [a[1], a[0]]; e = a.indexOf(0); }
-        return { board: a, empty: e };
       }
-      function render() {
-        gridEl.innerHTML = '';
-        board.forEach((v, i) => {
-          let d = document.createElement('div');
-          d.className = 'tile' + (v === 0 ? ' empty-tile' : '');
-          d.textContent = v || '';
-          d.onclick = () => {
-            if (v === 0) return;
-            let er = Math.floor(empty / SIZE), ec = empty % SIZE;
-            let tr = Math.floor(i / SIZE), tc = i % SIZE;
-            if ((Math.abs(er - tr) === 1 && ec === tc) || (Math.abs(ec - tc) === 1 && er === tr)) {
-              board[empty] = v;
-              board[i] = 0;
-              empty = i;
-              moves++;
-              movesEl.textContent = moves;
-              render();
-              if (isSolved(board)) msgEl.textContent = '🎉 puzzle solved!';
-            }
-          };
-          gridEl.appendChild(d);
+
+      // Scenarios
+      function loadScenario(type) {
+        const s = {
+          normal: [98,72,16,37,'none','none','none','none'],
+          pneumonia: [88,105,28,38.9,'none','coarse','productive','moderate'],
+          asthma: [91,110,26,37.2,'expiratory','none','dry','moderate'],
+          copd: [90,95,24,37,'expiratory','rhonchi','productive','moderate'],
+          anaphylaxis: [85,130,32,37.5,'biphasic','none','dry','severe']
+        }[type];
+        if (!s) return;
+        [state.spo2, state.heartRate, state.respiratoryRate, state.temperature, state.wheeze, state.crackles, state.cough, state.dyspnea] = s;
+        updateUI();
+        toast(`🎯 ${type} loaded`);
+      }
+
+      // Download
+      function downloadJSON() {
+        const data = { ...state, phone: PHONE, exported: new Date().toISOString() };
+        const b = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(b);
+        a.download = `PulmoGuard_${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        toast('📥 Downloaded');
+      }
+
+      function downloadPrintable() {
+        const w = window.open('','_blank');
+        w.document.write(`<html><head><title>PulmoGuard</title><style>body{font-family:Arial;padding:1.5rem;line-height:1.5;font-size:14px}pre{white-space:pre-wrap;background:#f8fafc;padding:1rem;border-radius:0.5rem}</style></head><body><h2>🫁 PulmoGuard Report</h2><pre>${report().replace(/\*/g,'')}</pre><script>onload=function(){print()}<\/script></body></html>`);
+      }
+
+      function copyToClipboard() {
+        navigator.clipboard.writeText(report().replace(/\*/g,'')).then(() => toast('📋 Copied'));
+      }
+
+      // History
+      function recordAssessment() {
+        state.history.push({
+          time: new Date().toISOString(),
+          spo2: state.spo2, hr: state.heartRate, rr: state.respiratoryRate, temp: state.temperature
         });
+        updateUI();
+        toast('✅ Recorded');
       }
-      let init = shuffle();
-      board = init.board;
-      empty = init.empty;
-      render();
-      document.getElementById('slideReset').onclick = () => {
-        init = shuffle();
-        board = init.board;
-        empty = init.empty;
-        moves = 0;
-        movesEl.textContent = '0';
-        msgEl.textContent = '';
-        render();
-      };
-      addListener(window, 'keydown', function handler(e) {
-        if (activeGameId !== 'slide') return;
-        const key = e.key;
-        const er = Math.floor(empty / SIZE), ec = empty % SIZE;
-        let tr = er, tc = ec;
-        if (key === 'ArrowUp') tr = er + 1;
-        else if (key === 'ArrowDown') tr = er - 1;
-        else if (key === 'ArrowLeft') tc = ec + 1;
-        else if (key === 'ArrowRight') tc = ec - 1;
-        else return;
-        e.preventDefault();
-        if (tr >= 0 && tr < SIZE && tc >= 0 && tc < SIZE) {
-          let idx = tr * SIZE + tc;
-          if (board[idx] !== 0) {
-            board[empty] = board[idx];
-            board[idx] = 0;
-            empty = idx;
-            moves++;
-            movesEl.textContent = moves;
-            render();
-            if (isSolved(board)) msgEl.textContent = '🎉 puzzle solved!';
-          }
-        }
-      });
-    }
 
-    // ========== 2. WORD GUESS (FULLY WORKING) ==========
-    function initWord(area) {
-      const words = ['elegant', 'puzzle', 'addictive', 'sliding', 'serene', 'crystal', 'harmony', 'luminous', 'whisper', 'velvet'];
-      let target = words[Math.floor(Math.random() * words.length)];
-      let attempts = 0;
-      area.innerHTML = `
-        <p style="font-size:1.2rem;">guess the ${target.length}-letter word</p>
-        <input class="word-input" id="wordInput" maxlength="${target.length}" placeholder="type here">
-        <div class="message" id="wordMsg"></div>
-        <button class="btn" id="wordCheck">check</button>
-        <button class="btn" id="wordNew">new word</button>
-        <div style="margin-top:0.5rem;color:#b7a797;">attempts: <span id="wordAttempts">0</span></div>
-      `;
-      const input = document.getElementById('wordInput');
-      const msg = document.getElementById('wordMsg');
-      const attemptsEl = document.getElementById('wordAttempts');
-      function newWord() {
-        target = words[Math.floor(Math.random() * words.length)];
-        attempts = 0;
-        msg.textContent = '';
-        attemptsEl.textContent = '0';
-        input.value = '';
-        input.maxLength = target.length;
-        input.placeholder = `type ${target.length} letters`;
-        document.querySelector('#dynamicGameArea p').textContent = `guess the ${target.length}-letter word`;
+      function clearHistory() {
+        if (confirm('Clear history?')) { state.history = []; updateUI(); }
       }
-      document.getElementById('wordCheck').onclick = () => {
-        let g = input.value.toLowerCase().trim();
-        if (g.length !== target.length) { msg.textContent = `enter ${target.length} letters`; return; }
-        attempts++;
-        attemptsEl.textContent = attempts;
-        if (g === target) {
-          msg.textContent = '✨ correct! well done!';
+
+      // UI
+      function updateUI() {
+        $('#liveSpO2').textContent = state.spo2;
+        $('#liveHR').textContent = state.heartRate;
+        $('#liveRR').textContent = state.respiratoryRate;
+        $('#liveTemp').textContent = state.temperature.toFixed(1);
+        $('#spo2Slider').value = state.spo2;
+        $('#hrSlider').value = state.heartRate;
+        $('#rrSlider').value = state.respiratoryRate;
+        $('#tempSlider').value = state.temperature;
+        $('#spo2Val').textContent = state.spo2+'%';
+        $('#hrVal').textContent = state.heartRate;
+        $('#rrVal').textContent = state.respiratoryRate;
+        $('#tempVal').textContent = state.temperature.toFixed(1);
+        if ($('#patientNotes')) $('#patientNotes').value = state.patientNotes;
+
+        ['wheeze','crackles','cough','dyspnea'].forEach(k => {
+          const g = document.getElementById(k+'Group');
+          if (g) g.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.val === state[k]));
+        });
+
+        // Impression
+        let f = [];
+        if (state.spo2 < 85) f.push('🚨 CRITICAL HYPOXEMIA');
+        else if (state.spo2 < 90) f.push('⚠️ Hypoxemia');
+        if (state.respiratoryRate > 24) f.push('Tachypnea');
+        if (state.respiratoryRate < 10) f.push('Bradypnea');
+        if (state.heartRate > 100) f.push('Tachycardia');
+        if (state.wheeze !== 'none') f.push('Wheezing');
+        if (state.crackles !== 'none') f.push('Crackles');
+        if (state.dyspnea !== 'none') f.push('Dyspnea');
+        
+        const imp = f.length ? f.join('; ') + '.' : 'Normal respiratory status.';
+        $('#impressionText').textContent = imp;
+        const box = $('#impressionBox');
+        box.className = 'impression ';
+        if (state.spo2 < 85) box.classList.add('impression-critical');
+        else if (state.spo2 < 90 || state.dyspnea === 'severe') box.classList.add('impression-warning');
+        else box.classList.add('impression-normal');
+
+        // Vitals boxes
+        $('#spo2Box').classList.toggle('critical', state.spo2 < 85);
+        $('#hrBox').classList.toggle('critical', state.heartRate > 120 || state.heartRate < 40);
+
+        // History
+        const hl = $('#historyList');
+        if (!state.history.length) {
+          hl.innerHTML = '<div style="font-size:0.7rem;color:var(--text-secondary);text-align:center;padding:0.5rem;">No records</div>';
         } else {
-          let hint = '';
-          for (let i = 0; i < target.length; i++) {
-            if (g[i] === target[i]) hint += g[i].toUpperCase();
-            else if (target.includes(g[i])) hint += g[i].toLowerCase();
-            else hint += '_';
-          }
-          msg.textContent = `hint: ${hint}`;
+          hl.innerHTML = state.history.slice(-10).reverse().map(e => `
+            <div class="history-item">
+              <span>${new Date(e.time).toLocaleTimeString()}</span>
+              <span>SpO₂:${e.spo2}% HR:${e.hr} RR:${e.rr}</span>
+            </div>
+          `).join('');
         }
-      };
-      document.getElementById('wordNew').onclick = newWord;
-    }
 
-    // ========== 3. SNAKE (FULLY WORKING) ==========
-    function initSnake(area) {
-      area.innerHTML = `
-        <canvas id="snakeCanvas" width="300" height="300" style="max-width:100%;"></canvas>
-        <div class="message" id="snakeMsg">score: <span id="snakeScore">0</span></div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-top:0.5rem;">
-          <button class="btn" id="snakeUp">▲</button>
-          <button class="btn" id="snakeLeft">◀</button></div>
-        <div style="display:flex;gap:0.5rem;justify-content:center;">
-          <button class="btn" id="snakeDown">▼</button>
-          <button class="btn" id="snakeRight">▶</button>
-        </div>
-        <button class="btn" id="snakeRestart" style="margin-top:0.5rem;">restart</button>
-      `;
-      const canvas = document.getElementById('snakeCanvas');
-      const ctx = canvas.getContext('2d');
-      const scoreEl = document.getElementById('snakeScore');
-      const msgEl = document.getElementById('snakeMsg');
-      let snake, food, dir, gameOver, score, intervalId;
-      const gridSize = 15;
-      const cellSize = canvas.width / gridSize;
-
-      function startSnake() {
-        snake = [{ x: 7, y: 7 }, { x: 6, y: 7 }, { x: 5, y: 7 }];
-        dir = { x: 1, y: 0 };
-        gameOver = false;
-        score = 0;
-        scoreEl.textContent = '0';
-        msgEl.innerHTML = 'score: <span id="snakeScore">0</span>';
-        placeFood();
-        if (intervalId) clearInterval(intervalId);
-        intervalId = setInterval(loop, 130);
-        gameIntervals.push(intervalId);
+        saveState();
       }
 
-      function placeFood() {
-        do {
-          food = { x: Math.floor(Math.random() * gridSize), y: Math.floor(Math.random() * gridSize) };
-        } while (snake.some(s => s.x === food.x && s.y === food.y));
+      function toast(msg) {
+        const t = document.createElement('div');
+        t.className = 'toast';
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2600);
       }
 
-      function loop() {
-        if (gameOver) return;
-        let head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-        if (head.x < 0 || head.x >= gridSize || head.y < 0 || head.y >= gridSize || snake.some(s => s.x === head.x && s.y === head.y)) {
-          gameOver = true;
-          clearInterval(intervalId);
-          msgEl.textContent = `game over! score: ${score}`;
-          draw();
-          return;
-        }
-        snake.unshift(head);
-        if (head.x === food.x && head.y === food.y) {
-          score++;
-          scoreEl.textContent = score;
-          placeFood();
-        } else {
-          snake.pop();
-        }
-        draw();
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#c4b090';
-        snake.forEach(s => ctx.fillRect(s.x * cellSize + 1, s.y * cellSize + 1, cellSize - 2, cellSize - 2));
-        ctx.fillStyle = '#8b5e3c';
-        ctx.fillRect(food.x * cellSize + 2, food.y * cellSize + 2, cellSize - 4, cellSize - 4);
-      }
-
-      function changeDir(dx, dy) {
-        if (gameOver) return;
-        if ((dx !== 0 && dir.x === -dx) || (dy !== 0 && dir.y === -dy)) return;
-        dir = { x: dx, y: dy };
-      }
-
-      document.getElementById('snakeUp').onclick = () => changeDir(0, -1);
-      document.getElementById('snakeDown').onclick = () => changeDir(0, 1);
-      document.getElementById('snakeLeft').onclick = () => changeDir(-1, 0);
-      document.getElementById('snakeRight').onclick = () => changeDir(1, 0);
-      document.getElementById('snakeRestart').onclick = () => {
-        if (intervalId) clearInterval(intervalId);
-        startSnake();
-      };
-      addListener(window, 'keydown', function handler(e) {
-        if (activeGameId !== 'snake') return;
+      // PWA Install
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
-        if (e.key === 'ArrowUp') changeDir(0, -1);
-        else if (e.key === 'ArrowDown') changeDir(0, 1);
-        else if (e.key === 'ArrowLeft') changeDir(-1, 0);
-        else if (e.key === 'ArrowRight') changeDir(1, 0);
+        deferredPrompt = e;
+        document.getElementById('installBtn').style.display = 'block';
       });
-      startSnake();
-    }
 
-    // ========== 4. 2048 (FULLY WORKING) ==========
-    function init2048(area) {
-      area.innerHTML = `
-        <div class="stats-row">Score: <b id="score2048">0</b></div>
-        <div class="grid-4x4" id="grid2048"></div>
-        <div class="message" id="msg2048"></div>
-        <button class="btn" id="reset2048">new game</button>
-      `;
-      let grid, score;
-      function emptyGrid() { return Array(16).fill(0); }
-      function addTile() {
-        let empty = grid.map((v, i) => v === 0 ? i : null).filter(v => v !== null);
-        if (empty.length) grid[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4;
-      }
-      function render() {
-        let g = document.getElementById('grid2048');
-        g.innerHTML = '';
-        grid.forEach(v => {
-          let d = document.createElement('div');
-          d.className = 'tile';
-          d.textContent = v || '';
-          d.style.background = v ? '#dac9b2' : '#ede3d6';
-          d.style.fontSize = v > 99 ? '1.2rem' : '1.8rem';
-          g.appendChild(d);
-        });
-        document.getElementById('score2048').textContent = score;
-      }
-      function move(dir) {
-        let moved = false;
-        for (let i = 0; i < 4; i++) {
-          let line = [];
-          for (let j = 0; j < 4; j++) {
-            let idx = dir === 'left' ? i * 4 + j : dir === 'right' ? i * 4 + 3 - j : dir === 'up' ? j * 4 + i : (3 - j) * 4 + i;
-            line.push(grid[idx]);
-          }
-          let filtered = line.filter(v => v);
-          for (let k = 0; k < filtered.length - 1; k++) {
-            if (filtered[k] === filtered[k + 1]) {
-              filtered[k] *= 2;
-              score += filtered[k];
-              filtered[k + 1] = 0;
-              moved = true;
-            }
-          }
-          filtered = filtered.filter(v => v);
-          while (filtered.length < 4) filtered.push(0);
-          for (let j = 0; j < 4; j++) {
-            let idx = dir === 'left' ? i * 4 + j : dir === 'right' ? i * 4 + 3 - j : dir === 'up' ? j * 4 + i : (3 - j) * 4 + i;
-            if (grid[idx] !== filtered[j]) moved = true;
-            grid[idx] = filtered[j];
-          }
-        }
-        if (moved) { addTile(); render(); }
-        if (grid.includes(2048)) document.getElementById('msg2048').textContent = '🎉 2048!';
-        if (!grid.includes(0) && !canMove()) document.getElementById('msg2048').textContent = 'game over';
-      }
-      function canMove() {
-        for (let i = 0; i < 16; i++) {
-          if (i % 4 < 3 && grid[i] === grid[i + 1]) return true;
-          if (i < 12 && grid[i] === grid[i + 4]) return true;
-        }
-        return false;
-      }
-      function start() {
-        grid = emptyGrid();
-        score = 0;
-        addTile();
-        addTile();
-        document.getElementById('msg2048').textContent = '';
-        render();
-      }
-      start();
-      document.getElementById('reset2048').onclick = start;
-      addListener(window, 'keydown', function handler(e) {
-        if (activeGameId !== '2048') return;
-        const keyMap = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
-        if (keyMap[e.key]) { e.preventDefault(); move(keyMap[e.key]); }
-      });
-    }
-
-    // ========== 5. MEMORY MATCH (FULLY WORKING) ==========
-    function initMemory(area) {
-      area.innerHTML = `
-        <div class="grid-4x4" id="memGrid"></div>
-        <div class="message" id="memMsg"></div>
-        <div class="stats-row">Pairs found: <b id="memPairs">0</b>/8</div>
-        <button class="btn" id="memReset">new game</button>
-      `;
-      const icons = ['🌸', '🌿', '🍂', '🌙', '⭐', '🕊️', '🍁', '🌾'];
-      let cards, flipped, matched;
-      function start() {
-        cards = [...icons, ...icons].sort(() => Math.random() - 0.5);
-        flipped = [];
-        matched = [];
-        document.getElementById('memPairs').textContent = '0';
-        document.getElementById('memMsg').textContent = '';
-        render();
-      }
-      function render() {
-        let g = document.getElementById('memGrid');
-        g.innerHTML = '';
-        cards.forEach((icon, i) => {
-          let d = document.createElement('div');
-          d.className = 'tile' + (matched.includes(i) ? ' matched' : '');
-          d.textContent = flipped.includes(i) || matched.includes(i) ? icon : '?';
-          d.style.fontSize = '2rem';
-          d.onclick = () => {
-            if (flipped.length === 2 || flipped.includes(i) || matched.includes(i)) return;
-            flipped.push(i);
-            render();
-            if (flipped.length === 2) {
-              setTimeout(() => {
-                if (cards[flipped[0]] === cards[flipped[1]]) {
-                  matched.push(...flipped);
-                  document.getElementById('memPairs').textContent = matched.length / 2;
-                }
-                flipped = [];
-                render();
-                if (matched.length === cards.length) document.getElementById('memMsg').textContent = '🎉 all matched!';
-              }, 600);
-            }
-          };
-          g.appendChild(d);
-        });
-      }
-      start();
-      document.getElementById('memReset').onclick = start;
-    }
-
-    // ========== 6. SUDOKU 4x4 (FULLY WORKING) ==========
-    function initSudoku(area) {
-      const solution = [
-        [1, 2, 3, 4],
-        [3, 4, 1, 2],
-        [2, 1, 4, 3],
-        [4, 3, 2, 1]
-      ];
-      const puzzle = [
-        [1, 0, 0, 4],
-        [0, 4, 0, 0],
-        [0, 0, 4, 0],
-        [4, 0, 0, 1]
-      ];
-      area.innerHTML = `
-        <div class="grid-4x4" id="sudoGrid" style="max-width:260px;"></div>
-        <div class="message" id="sudoMsg"></div>
-        <button class="btn" id="sudoCheck">check solution</button>
-      `;
-      function render() {
-        let g = document.getElementById('sudoGrid');
-        g.innerHTML = '';
-        for (let r = 0; r < 4; r++) {
-          for (let c = 0; c < 4; c++) {
-            let cell = document.createElement('div');
-            cell.className = 'sudoku-cell' + (puzzle[r][c] !== 0 ? ' fixed' : '');
-            if (puzzle[r][c] !== 0) {
-              cell.textContent = puzzle[r][c];
-            } else {
-              let input = document.createElement('input');
-              input.type = 'number';
-              input.min = 1;
-              input.max = 4;
-              input.style.width = '100%';
-              input.style.height = '100%';
-              input.style.border = 'none';
-              input.style.textAlign = 'center';
-              input.style.fontSize = '1.3rem';
-              input.style.fontFamily = 'inherit';
-              input.style.background = 'transparent';
-              input.dataset.row = r;
-              input.dataset.col = c;
-              cell.appendChild(input);
-            }
-            g.appendChild(cell);
-          }
-        }
-      }
-      render();
-      document.getElementById('sudoCheck').onclick = () => {
-        let correct = true;
-        const inputs = document.querySelectorAll('#sudoGrid input');
-        inputs.forEach(inp => {
-          let r = parseInt(inp.dataset.row);
-          let c = parseInt(inp.dataset.col);
-          let val = parseInt(inp.value);
-          if (isNaN(val) || val !== solution[r][c]) correct = false;
-        });
-        document.getElementById('sudoMsg').textContent = correct ? '✓ correct!' : '✗ not yet...';
-      };
-    }
-
-    // ========== 7. TIC TAC TOE (FULLY WORKING) ==========
-    function initTicTacToe(area) {
-      area.innerHTML = `
-        <div class="grid-3x3" id="tttGrid"></div>
-        <div class="message" id="tttMsg"></div>
-        <button class="btn" id="tttReset">new game</button>
-      `;
-      let board, turn, gameOver;
-      function start() {
-        board = Array(9).fill('');
-        turn = 'X';
-        gameOver = false;
-        document.getElementById('tttMsg').textContent = '';
-        render();
-      }
-      function checkWin() {
-        const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-        for (let l of lines) if (board[l[0]] && board[l[0]] === board[l[1]] && board[l[0]] === board[l[2]]) return board[l[0]];
-        return board.includes('') ? null : 'draw';
-      }
-      function render() {
-        let g = document.getElementById('tttGrid');
-        g.innerHTML = '';
-        board.forEach((v, i) => {
-          let d = document.createElement('div');
-          d.className = 'tile';
-          d.textContent = v;
-          d.onclick = () => {
-            if (v || gameOver) return;
-            board[i] = turn;
-            turn = turn === 'X' ? 'O' : 'X';
-            render();
-            let w = checkWin();
-            if (w) {
-              gameOver = true;
-              document.getElementById('tttMsg').textContent = w === 'draw' ? "it's a draw" : `${w} wins!`;
-            }
-          };
-          g.appendChild(d);
-        });
-      }
-      start();
-      document.getElementById('tttReset').onclick = start;
-    }
-
-    // ========== 8. LIGHTS OUT 3x3 (FULLY WORKING) ==========
-    function initLightsOut(area) {
-      area.innerHTML = `
-        <div class="grid-3x3" id="loGrid"></div>
-        <div class="message" id="loMsg">turn all lights off</div>
-        <button class="btn" id="loReset">new game</button>
-      `;
-      let lights;
-      function start() {
-        lights = Array(9).fill(false).map(() => Math.random() > 0.5);
-        if (lights.every(l => !l)) lights[0] = true;
-        render();
-      }
-      function render() {
-        let g = document.getElementById('loGrid');
-        g.innerHTML = '';
-        lights.forEach((on, i) => {
-          let d = document.createElement('div');
-          d.className = 'tile';
-          d.style.background = on ? '#f3d59c' : '#3e362e';
-          d.onclick = () => {
-            lights[i] = !lights[i];
-            let r = Math.floor(i / 3), c = i % 3;
-            if (r > 0) lights[i - 3] = !lights[i - 3];
-            if (r < 2) lights[i + 3] = !lights[i + 3];
-            if (c > 0) lights[i - 1] = !lights[i - 1];
-            if (c < 2) lights[i + 1] = !lights[i + 1];
-            render();
-            if (lights.every(l => !l)) document.getElementById('loMsg').textContent = '🎉 all off!';
-          };
-          g.appendChild(d);
-        });
-      }
-      start();
-      document.getElementById('loReset').onclick = start;
-    }
-
-    // ========== 9. MINESWEEPER 4x4 (FULLY WORKING) ==========
-    function initMinesweeper(area) {
-      area.innerHTML = `
-        <div class="grid-4x4" id="msGrid"></div>
-        <div class="message" id="msMsg"></div>
-        <button class="btn" id="msReset">new game</button>
-      `;
-      let mines, revealed, flagged, gameOver;
-      const SIZE = 4, MINES = 3;
-      function start() {
-        mines = [];
-        while (mines.length < MINES) {
-          let r = Math.floor(Math.random() * (SIZE * SIZE));
-          if (!mines.includes(r)) mines.push(r);
-        }
-        revealed = [];
-        flagged = [];
-        gameOver = false;
-        document.getElementById('msMsg').textContent = '';
-        render();
-      }
-      function countNear(idx) {
-        let r = Math.floor(idx / SIZE), c = idx % SIZE, cnt = 0;
-        for (let dr = -1; dr <= 1; dr++)
-          for (let dc = -1; dc <= 1; dc++) {
-            if (dr === 0 && dc === 0) continue;
-            let nr = r + dr, nc = c + dc;
-            if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && mines.includes(nr * SIZE + nc)) cnt++;
-          }
-        return cnt;
-      }
-      function reveal(idx) {
-        if (revealed.includes(idx) || flagged.includes(idx) || gameOver) return;
-        revealed.push(idx);
-        if (mines.includes(idx)) {
-          gameOver = true;
-          document.getElementById('msMsg').textContent = '💣 game over';
-          render();
-          return;
-        }
-        if (countNear(idx) === 0) {
-          let r = Math.floor(idx / SIZE), c = idx % SIZE;
-          for (let dr = -1; dr <= 1; dr++)
-            for (let dc = -1; dc <= 1; dc++) {
-              let nr = r + dr, nc = c + dc;
-              if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE) reveal(nr * SIZE + nc);
-            }
-        }
-        if (revealed.length === SIZE * SIZE - MINES) document.getElementById('msMsg').textContent = '🎉 cleared!';
-        render();
-      }
-      function render() {
-        let g = document.getElementById('msGrid');
-        g.innerHTML = '';
-        for (let i = 0; i < SIZE * SIZE; i++) {
-          let d = document.createElement('div');
-          d.className = 'tile';
-          d.style.fontSize = '1.5rem';
-          if (revealed.includes(i)) {
-            d.textContent = mines.includes(i) ? '💣' : countNear(i) || '';
-            d.style.background = '#e8dccb';
-          } else if (flagged.includes(i)) {
-            d.textContent = '🚩';
-          } else {
-            d.textContent = '';
-            d.style.background = '#faf6f0';
-          }
-          d.onclick = () => reveal(i);
-          d.oncontextmenu = (e) => { e.preventDefault(); if (!revealed.includes(i) && !gameOver) { if (flagged.includes(i)) flagged = flagged.filter(f => f !== i); else flagged.push(i); render(); } };
-          g.appendChild(d);
-        }
-      }
-      start();
-      document.getElementById('msReset').onclick = start;
-    }
-
-    // ========== 10. MATCH 3 (FULLY WORKING - tap groups) ==========
-    function initMatch3(area) {
-      area.innerHTML = `
-        <div class="grid-4x4" id="m3Grid"></div>
-        <div class="message">Score: <span id="m3Score">0</span></div>
-        <button class="btn" id="m3Reset">new game</button>
-      `;
-      const colors = ['#d9b48b', '#b7a081', '#c9b896', '#a89070'];
-      let grid, score;
-      function start() {
-        grid = Array(16).fill(0).map(() => colors[Math.floor(Math.random() * colors.length)]);
-        score = 0;
-        document.getElementById('m3Score').textContent = '0';
-        render();
-      }
-      function findMatches() {
-        let matches = new Set();
-        for (let i = 0; i < 16; i++) {
-          let r = Math.floor(i / 4), c = i % 4;
-          if (c < 2 && grid[i] === grid[i + 1] && grid[i] === grid[i + 2]) { matches.add(i); matches.add(i + 1); matches.add(i + 2); }
-          if (r < 2 && grid[i] === grid[i + 4] && grid[i] === grid[i + 8]) { matches.add(i); matches.add(i + 4); matches.add(i + 8); }
-        }
-        return [...matches];
-      }
-      function processMatches() {
-        let matches = findMatches();
-        while (matches.length >= 3) {
-          score += matches.length * 10;
-          matches.forEach(i => grid[i] = colors[Math.floor(Math.random() * colors.length)]);
-          matches = findMatches();
-        }
-        document.getElementById('m3Score').textContent = score;
-      }
-      function render() {
-        let g = document.getElementById('m3Grid');
-        g.innerHTML = '';
-        grid.forEach((c, i) => {
-          let d = document.createElement('div');
-          d.className = 'tile';
-          d.style.background = c;
-          d.style.fontSize = '0';
-          d.onclick = () => {
-            grid[i] = colors[(colors.indexOf(grid[i]) + 1) % colors.length];
-            render();
-            processMatches();
-          };
-          g.appendChild(d);
-        });
-        processMatches();
-      }
-      start();
-      document.getElementById('m3Reset').onclick = start;
-    }
-
-    // ========== 11. MATH QUIZ (FULLY WORKING) ==========
-    function initMath(area) {
-      area.innerHTML = `
-        <div style="font-size:2rem;margin:0.5rem;" id="mathQuestion"></div>
-        <input class="word-input" id="mathAns" type="number" placeholder="answer">
-        <div class="message" id="mathMsg"></div>
-        <div>Score: <b id="mathScore">0</b></div>
-        <button class="btn" id="mathCheck">check</button>
-        <button class="btn" id="mathNew">new question</button>
-      `;
-      let a, b, op, answer, score = 0;
-      function newQ() {
-        const ops = ['+', '-', '×'];
-        op = ops[Math.floor(Math.random() * 3)];
-        a = Math.floor(Math.random() * 20) + 1;
-        b = Math.floor(Math.random() * 20) + 1;
-        if (op === '-') { a = Math.max(a, b); b = Math.min(a, b); }
-        if (op === '+') answer = a + b;
-        else if (op === '-') answer = a - b;
-        else answer = a * b;
-        document.getElementById('mathQuestion').textContent = `${a} ${op} ${b} = ?`;
-        document.getElementById('mathMsg').textContent = '';
-        document.getElementById('mathAns').value = '';
-      }
-      newQ();
-      document.getElementById('mathCheck').onclick = () => {
-        let val = parseInt(document.getElementById('mathAns').value);
-        if (isNaN(val)) return;
-        if (val === answer) {
-          score++;
-          document.getElementById('mathScore').textContent = score;
-          document.getElementById('mathMsg').textContent = '✓ correct!';
-          setTimeout(newQ, 800);
+      window.installApp = function() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(() => {
+            deferredPrompt = null;
+            document.getElementById('installBtn').style.display = 'none';
+          });
         } else {
-          document.getElementById('mathMsg').textContent = '✗ try again';
+          alert('To install: open browser menu → "Add to Home Screen"');
         }
       };
-      document.getElementById('mathNew').onclick = newQ;
-    }
 
-    // ========== 12. MAZE (FULLY WORKING - arrow key movement) ==========
-    function initMaze(area) {
-      const mazeLayout = [
-        [1,1,1,1,1,1,1],
-        [1,0,0,0,0,0,1],
-        [1,0,1,1,1,0,1],
-        [1,0,0,0,0,0,1],
-        [1,0,1,0,1,0,1],
-        [1,0,0,0,0,0,1],
-        [1,1,1,1,1,1,1]
-      ];
-      let player = { x: 1, y: 1 };
-      const goal = { x: 5, y: 5 };
-      area.innerHTML = `
-        <canvas id="mazeCanvas" width="280" height="280" style="max-width:100%;"></canvas>
-        <div class="message" id="mazeMsg">reach the 🌟</div>
-        <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
-          <button class="btn" id="mazeUp">▲</button>
-        </div>
-        <div style="display:flex;gap:0.5rem;">
-          <button class="btn" id="mazeLeft">◀</button>
-          <button class="btn" id="mazeDown">▼</button>
-          <button class="btn" id="mazeRight">▶</button>
-        </div>
-        <button class="btn" id="mazeReset" style="margin-top:0.5rem;">restart</button>
-      `;
-      const canvas = document.getElementById('mazeCanvas');
-      const ctx = canvas.getContext('2d');
-      const cellSize = canvas.width / 7;
+      // Events
+      function setup() {
+        [
+          ['spo2Slider','spo2'], ['hrSlider','heartRate'],
+          ['rrSlider','respiratoryRate'], ['tempSlider','temperature']
+        ].forEach(([sid, key]) => {
+          const el = document.getElementById(sid);
+          if (el) el.addEventListener('input', e => {
+            state[key] = key === 'temperature' ? parseFloat(e.target.value) : parseInt(e.target.value);
+            updateUI();
+          });
+        });
 
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let r = 0; r < 7; r++) {
-          for (let c = 0; c < 7; c++) {
-            if (mazeLayout[r][c] === 1) {
-              ctx.fillStyle = '#5e4e3c';
-              ctx.fillRect(c * cellSize, r * cellSize, cellSize, cellSize);
-            } else {
-              ctx.fillStyle = '#ede3d6';
-              ctx.fillRect(c * cellSize, r * cellSize, cellSize, cellSize);
-            }
-          }
-        }
-        ctx.fillStyle = '#8b5e3c';
-        ctx.fillRect(goal.x * cellSize + 5, goal.y * cellSize + 5, cellSize - 10, cellSize - 10);
-        ctx.fillStyle = '#4a7c59';
-        ctx.beginPath();
-        ctx.arc(player.x * cellSize + cellSize / 2, player.y * cellSize + cellSize / 2, cellSize / 3, 0, Math.PI * 2);
-        ctx.fill();
-        if (player.x === goal.x && player.y === goal.y) {
-          document.getElementById('mazeMsg').textContent = '🎉 you reached the goal!';
-        }
+        ['wheeze','crackles','cough','dyspnea'].forEach(k => {
+          const g = document.getElementById(k+'Group');
+          if (g) g.addEventListener('click', e => {
+            const c = e.target.closest('.chip');
+            if (!c) return;
+            state[k] = c.dataset.val;
+            updateUI();
+          });
+        });
+
+        $$('.tabs .tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            const card = tab.closest('.card');
+            card.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            card.querySelectorAll('[id^="tab-"]').forEach(el => el.classList.add('hidden'));
+            const target = card.querySelector('#tab-'+tab.dataset.tab);
+            if (target) target.classList.remove('hidden');
+          });
+        });
+
+        const notes = $('#patientNotes');
+        if (notes) notes.addEventListener('input', () => { state.patientNotes = notes.value; saveState(); });
       }
 
-      function move(dx, dy) {
-        let nx = player.x + dx, ny = player.y + dy;
-        if (nx >= 0 && nx < 7 && ny >= 0 && ny < 7 && mazeLayout[ny][nx] === 0) {
-          player.x = nx;
-          player.y = ny;
-          draw();
-        }
-      }
+      // Expose
+      window.sendVitals = sendVitals;
+      window.sendAssessment = sendAssessment;
+      window.sendFullReport = sendFullReport;
+      window.sendEmergency = sendEmergency;
+      window.loadScenario = loadScenario;
+      window.downloadJSON = downloadJSON;
+      window.downloadPrintable = downloadPrintable;
+      window.copyToClipboard = copyToClipboard;
+      window.recordAssessment = recordAssessment;
+      window.clearHistory = clearHistory;
 
-      draw();
-      document.getElementById('mazeUp').onclick = () => move(0, -1);
-      document.getElementById('mazeDown').onclick = () => move(0, 1);
-      document.getElementById('mazeLeft').onclick = () => move(-1, 0);
-      document.getElementById('mazeRight').onclick = () => move(1, 0);
-      document.getElementById('mazeReset').onclick = () => { player = { x: 1, y: 1 }; draw(); document.getElementById('mazeMsg').textContent = 'reach the 🌟'; };
-      addListener(window, 'keydown', function handler(e) {
-        if (activeGameId !== 'maze') return;
-        e.preventDefault();
-        if (e.key === 'ArrowUp') move(0, -1);
-        else if (e.key === 'ArrowDown') move(0, 1);
-        else if (e.key === 'ArrowLeft') move(-1, 0);
-        else if (e.key === 'ArrowRight') move(1, 0);
-      });
-    }
-
-    // Initialize menu
-    renderMenu();
-    navigateTo('menu');
-  })();
-</script>
+      setup();
+      updateUI();
+      if ($('#patientNotes') && state.patientNotes) $('#patientNotes').value = state.patientNotes;
+    })();
+  </script>
 </body>
-</html>
+  </html>
